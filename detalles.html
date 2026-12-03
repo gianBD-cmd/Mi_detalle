@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(#07111f, #172e30);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .contenedor {
+            padding: 25px;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #ffe66d;
+            text-shadow: 0 0 20px #ffc107;
+        }
+
+        .flores {
+            display: flex;
+            justify-content: center;
+            align-items: end;
+            gap: 15px;
+            height: 200px;
+        }
+
+        .flor {
+            font-size: 75px;
+            transform-origin: bottom;
+            animation: mover 3s infinite ease-in-out;
+            filter: drop-shadow(0 0 12px #ffe66d);
+        }
+
+        .flor:nth-child(2) {
+            font-size: 105px;
+            animation-delay: 0.5s;
+        }
+
+        .flor:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes mover {
+            0%, 100% {
+                transform: rotate(-10deg);
+            }
+            50% {
+                transform: rotate(10deg);
+            }
+        }
+
+        button {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #ffe66d;
+            color: #222;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #mensaje {
+            display: none;
+            max-width: 400px;
+            line-height: 1.8;
+            color: #fff3bd;
+            animation: aparecer 2s;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .corazon {
+            position: fixed;
+            bottom: -30px;
+            pointer-events: none;
+            animation: subir 6s linear forwards;
+        }
+
+        @keyframes subir {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <div class="flores">
+            <div class="flor">🌻</div>
+            <div class="flor">🌻</div>
+            <div class="flor">🌻</div>
+        </div>
+
+        <h1>Para ti, mi persona especial ❤️</h1>
+
+        <p>Tengo una pequeña sorpresa para ti...</p>
+
+        <button onclick="mostrarMensaje()">
+            Abrir sorpresa 💌
+        </button>
+
+        <div id="mensaje">
+            Si pudiera regalarte todas las flores del mundo,
+            ninguna sería tan bonita como tu sonrisa.
+            <br><br>
+            Gracias por llegar a mi vida y hacer especiales
+            hasta los días más simples.
+            <br><br>
+            Te quiero mucho. ❤️
+        </div>
+
+        <audio id="musica" src="musica.mp3" loop></audio>
+
+    </div>
+
+    <script>
+        function mostrarMensaje() {
+            document.getElementById("mensaje").style.display = "block";
+            document.getElementById("musica").play().catch(() => {});
+        }
+
+        function crearCorazon() {
+            const corazon = document.createElement("div");
+
+            corazon.className = "corazon";
+            corazon.innerHTML = "💛";
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.fontSize = Math.random() * 20 + 10 + "px";
+
+            document.body.appendChild(corazon);
+
+            setTimeout(() => corazon.remove(), 6000);
+        }
+
+        setInterval(crearCorazon, 400);
+    </script>
+
+</body>
+</html>
